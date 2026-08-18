@@ -1,137 +1,104 @@
-# 🐦 Twitter Clone – Modern Web Application
+# Twitter Clone
 
-A responsive and modern **Twitter Clone** built using **React.js and Vite**, designed to replicate the core user interface and basic functionality of a social media platform. This project demonstrates my ability to build scalable frontend applications using a component-based architecture and modern development tools.
+A full-stack Twitter/X-style social media application built to demonstrate modern web development using **React.js, Node.js, Express.js, MongoDB, JWT authentication, Socket.IO, and AWS**.
 
----
+## 🚀 Live Demo
 
-## 📖 Overview
+**Live Application:** Add your AWS deployed URL here
 
-The Twitter Clone application provides a clean and interactive user interface where users can view a tweet feed similar to the original Twitter platform. It focuses on frontend design, responsiveness, and performance optimization.
+## 🛠️ Technologies Used
 
-This project helped me understand how real-world social media applications are structured and how to build reusable UI components for scalability.
+### Frontend
 
----
+* React.js
+* TypeScript
+* Vite
+* HTML5
+* CSS3
 
-## 🚀 Features
+### Backend
 
-- Responsive and user-friendly interface  
-- Tweet feed layout inspired by Twitter  
-- Component-based architecture using React.js  
-- Fast rendering and optimized performance using Vite  
-- Clean UI design with reusable components  
-- Mobile-friendly and cross-device compatibility  
+* Node.js
+* Express.js
+* REST API
+* JWT Authentication
+* bcrypt.js
+* Socket.IO
 
----
+### Database
 
-## 🛠️ Tech Stack
+* MongoDB
+* Mongoose
 
-### Frontend Technologies
-- React.js  
-- JavaScript (ES6+)  
-- HTML5  
-- CSS3  
+### Cloud / Deployment
 
-### Development Tools
-- Vite (Fast build tool)  
-- Git & GitHub (Version control)  
+* AWS
 
----
+## ✨ Features
 
-## 📂 Project Structure
+* User registration and login
+* JWT-based authentication
+* Create and view tweets
+* User profiles
+* Follow and unfollow users
+* Like and interact with posts
+* Real-time messaging using Socket.IO
+* Notifications
+* RESTful backend APIs
+* MongoDB database integration
 
-```
-twitter-clone/
-│
-├── public/                 # Static assets
+## 📁 Project Structure
+
+```text
+project/
 ├── src/
-│   ├── components/         # Reusable UI components
-│   ├── pages/              # Application pages
-│   ├── assets/             # Images and static files
-│   ├── App.jsx             # Main application component
-│   └── main.jsx            # Entry point
-│
-├── index.html              # Root HTML file
-├── package.json            # Project dependencies
-└── vite.config.js          # Vite configuration
+│   └── React frontend
+├── server/
+│   ├── index.js
+│   ├── middleware/
+│   ├── models/
+│   └── routes/
+├── package.json
+└── vite.config.ts
 ```
 
----
+## ⚙️ Running Locally
 
-## ⚙️ Installation & Setup
+### 1. Clone the repository
 
-### Step 1: Clone the Repository
-```
+```bash
 git clone https://github.com/marellasiva/twitter-clone.git
-```
-
-### Step 2: Navigate to Project Folder
-```
 cd twitter-clone
 ```
 
-### Step 3: Install Dependencies
-```
+### 2. Install dependencies
+
+```bash
 npm install
 ```
 
-### Step 4: Run the Application
-```
+### 3. Configure environment variables
+
+Create a `.env` file and add the required configuration for the MongoDB connection, JWT secret, and other environment variables.
+
+**Do not commit your `.env` file or any secret credentials to GitHub.**
+
+### 4. Start the application
+
+```bash
 npm run dev
 ```
 
-### Step 5: Open in Browser
-```
-http://localhost:5173
-```
+Start the Node.js/Express backend using the backend start command configured in the project.
 
----
+## ☁️ AWS Deployment
 
-## 📸 Screenshots
+The application is deployed using AWS to demonstrate cloud deployment and hosting.
 
-(Add screenshots of your application UI here to showcase design and features)
-
----
-
-## 🎯 Key Learning Outcomes
-
-- Developed a strong understanding of React component-based architecture  
-- Improved skills in frontend development and UI design  
-- Learned how to build responsive web applications  
-- Gained experience with Vite for faster development and performance optimization  
-- Understood best practices for project structuring and code organization  
-
----
-
-## 📈 Future Enhancements
-
-- Add user authentication (Login/Signup)  
-- Implement tweet posting functionality  
-- Add like, comment, and share features  
-- Integrate backend (Node.js / Firebase)  
-- Store data in database for real-time updates  
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to fork the repository and submit a pull request.
-
----
-
-## 📫 Contact
-
-- LinkedIn: https://www.linkedin.com/in/marellasiva  
-
----
-
-## ⭐ Support
-
-If you found this project useful, please consider giving it a ⭐ on GitHub.
-
----
+**AWS Live URL:** Add your deployed URL here
 
 ## 👨‍💻 Author
 
-**Marella Siva**  
-MCA Student | Full Stack Developer  
-Passionate about building scalable and user-friendly web applications.
+**Marella Siva**
+
+GitHub: https://github.com/marellasiva
