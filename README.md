@@ -1,104 +1,93 @@
-# Twitter Clone
+# Twitter Clone · Full-stack social app
 
-A full-stack Twitter/X-style social media application built to demonstrate modern web development using **React.js, Node.js, Express.js, MongoDB, JWT authentication, Socket.IO, and AWS**.
+![React](https://img.shields.io/badge/React-18-087ea4) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6) ![Express](https://img.shields.io/badge/Express-4-222222) ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-116149) ![Socket.IO](https://img.shields.io/badge/Socket.IO-4-262626)
 
-## 🚀 Live Demo
+A learning project for building a social feed with React and TypeScript. Users can publish short posts, follow accounts and have one-to-one conversations. Express handles HTTP requests, MongoDB stores the records, and Socket.IO delivers live events.
 
-**Live Application:** Add your AWS deployed URL here
+[Run locally](#run-locally) · [Screens](#screens) · [Tests](#tests) · [Source map](#source-map)
 
-## 🛠️ Technologies Used
+![Public feed with three fictional accounts and a post composer](screenshots/feed.png)
 
-### Frontend
+## Screens
 
-* React.js
-* TypeScript
-* Vite
-* HTML5
-* CSS3
+Screens captured from a local build using fictional demo data.
 
-### Backend
+| Sign in | Create an account |
+|---|---|
+| ![Sign-in page](screenshots/login.png) | ![Registration form](screenshots/register.png) |
 
-* Node.js
-* Express.js
-* REST API
-* JWT Authentication
-* bcrypt.js
-* Socket.IO
+<details>
+<summary>View a profile and its posts</summary>
 
-### Database
+![Design Lab example profile](screenshots/profile.png)
+</details>
 
-* MongoDB
-* Mongoose
+## Run locally
 
-### Cloud / Deployment
+Use Node.js 24, npm and a running MongoDB instance. The application runs from the directory containing package.json.
 
-* AWS
-
-## ✨ Features
-
-* User registration and login
-* JWT-based authentication
-* Create and view tweets
-* User profiles
-* Follow and unfollow users
-* Like and interact with posts
-* Real-time messaging using Socket.IO
-* Notifications
-* RESTful backend APIs
-* MongoDB database integration
-
-## 📁 Project Structure
-
-```text
-project/
-├── src/
-│   └── React frontend
-├── server/
-│   ├── index.js
-│   ├── middleware/
-│   ├── models/
-│   └── routes/
-├── package.json
-└── vite.config.ts
-```
-
-## ⚙️ Running Locally
-
-### 1. Clone the repository
-
-```bash
+```sh
 git clone https://github.com/marellasiva/twitter-clone.git
 cd twitter-clone
+npm ci
+npm run setup
+npm run build
+npm start
 ```
 
-### 2. Install dependencies
+If you downloaded the ZIP, start at **npm ci** from the extracted project directory. Wait for **MongoDB connected**, then visit [the local app](http://127.0.0.1:3001/register). Create a test account, publish a short post and reload the feed.
 
-```bash
-npm install
+The setup command generates two independent token secrets in a local .env file. It preserves an existing file. The default database is mongodb://127.0.0.1:27017/twitter_clone. Change MONGODB_URI in .env for a different database. Keep .env private.
+
+For hot reload, stop the combined server. Run **npm run server** and **npm run dev** in separate terminals. Open http://localhost:5173. Vite proxies /api, /uploads and /socket.io to port 3001.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A[React client] -->|HTTP| B[Express routes]
+  B --> C[Mongoose]
+  C --> D[(MongoDB)]
+  B -->|Message saved| E[Socket.IO]
+  E -->|Recipient room| F[Recipient client]
+  B -->|Profile images| G[Local uploads]
 ```
 
-### 3. Configure environment variables
+| Action | Route |
+|---|---|
+| Register or sign in | POST /api/auth/register or /api/auth/login |
+| Create a post of up to 280 characters | POST /api/tweets |
+| Read the public feed | GET /api/tweets/public |
+| Read the following feed | GET /api/tweets/timeline |
+| Start a conversation | POST /api/dm/conversations |
+| Send a message | POST /api/dm/messages |
+| Check the HTTP server | GET /api/health |
 
-Create a `.env` file and add the required configuration for the MongoDB connection, JWT secret, and other environment variables.
+## Tests
 
-**Do not commit your `.env` file or any secret credentials to GitHub.**
+Run **npm run typecheck** and **npm run build** from the repository root.
 
-### 4. Start the application
+With a server running on port 3001 and a disposable database, run **npm run smoke** in a second terminal. This writes three test accounts, a post and a conversation. The test checks the health endpoint, registration, feed visibility and delivery of a direct-message event to the recipient among three connected clients. It leaves the test data in the database.
 
-```bash
-npm run dev
-```
+For a short demo, sign in with separate browser profiles, create a post, open the author's profile, then send a test message to the second account.
 
-Start the Node.js/Express backend using the backend start command configured in the project.
+## Source map
 
-## ☁️ AWS Deployment
+| Folder | Contents |
+|---|---|
+| [src/components](src/components) | Feed, composer, profiles, search and messaging screens |
+| [src/contexts](src/contexts) | Authentication and socket connection state |
+| [server/routes](server/routes) | Express endpoints |
+| [server/models](server/models) | MongoDB schemas |
+| [server/middleware](server/middleware) | Request authentication and blocking checks |
+| [scripts](scripts) | Local environment setup and smoke test |
 
-The application is deployed using AWS to demonstrate cloud deployment and hosting.
+## Deployment notes
 
-**AWS Live URL:** Add your deployed URL here
+This repository documents a local demo. The combined build needs a persistent Node process with WebSocket support, a MongoDB connection and persistent storage for uploads. Static hosting alone cannot run the API. A public deployment needs deployment-specific secrets, origin controls and upload review. Images are publicly served from /uploads, so use non-sensitive test images only. The current upload limit is 5 MiB per JPEG, PNG or WebP file.
 
-## 👨‍💻 Author
+## Maintainer
 
-**Marella Siva**
+[Marella Siva](https://github.com/marellasiva) · [Portfolio](https://marellasiva.github.io/) · [LinkedIn](https://www.linkedin.com/in/marellasiva/)
 
-GitHub: https://github.com/marellasiva
+Independent educational project. No affiliation with X or Twitter.
